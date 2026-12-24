@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>aquor.space · 数据不出浏览器，也不经过服务器</title>
+<style>
+
+:root{--ground:#15100c;--ground-2:#1e1711;--ground-3:#2a2118;--ink:#f3e9d6;--ink-2:#d9cbb6;--faint:#a6947f;--line:#3b2d20;--line-soft:#2a1f16;--flare:#f2b53a;--chili:#e2593a;--leaf:#93b86e;--sans:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;--mono:"SF Mono","Geist Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--ground);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{background-image:repeating-linear-gradient(to bottom,rgba(243,233,214,.022) 0 1px,transparent 1px 4px)}
+.stage{position:relative;width:1280px;height:720px;padding:44px 56px 24px;display:flex;flex-direction:column}
+.eyebrow{margin:0;font:500 12px/1 var(--mono);letter-spacing:.16em;color:var(--flare)}
+h1{margin:12px 0 0;font-size:42px;line-height:1.14;font-weight:900;letter-spacing:-.02em;color:var(--ink)}
+.lead{margin:10px 0 0;color:var(--ink-2);font-size:15.5px;line-height:1.7;max-width:58em}
+.body{flex:1;min-height:0;margin-top:20px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.foot{display:flex;justify-content:space-between;margin-top:10px;font:500 11px/1 var(--mono);letter-spacing:.08em;color:var(--faint)}
+code{font-family:var(--mono);font-size:.92em;color:var(--flare)}
+.node{background:var(--ground-2);border:1px solid var(--line);border-radius:9px;padding:14px 15px;position:relative}
+.node.hot{border-color:rgba(226,89,58,.6)}
+.node.ok{border-color:rgba(147,184,110,.55)}
+.num{font:600 11px/1 var(--mono);letter-spacing:.14em;color:var(--flare)}
+.t{font-size:15.5px;font-weight:700;margin-top:8px;line-height:1.35}
+.d{font-size:12.5px;line-height:1.65;color:var(--ink-2);margin-top:6px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--ground-2);font-size:12.5px;color:var(--ink-2);line-height:1.25;white-space:nowrap}
+.chip.hot{border-color:rgba(226,89,58,.55);color:var(--ink)}
+.chip.ok{border-color:rgba(147,184,110,.5);color:var(--ink)}
+.chips{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.arrow{color:var(--faint);font-size:16px}
+.grow{flex:1}
+
+.main{display:flex;gap:16px;align-items:stretch;flex:1;min-height:0}
+.browser{flex:1.5;border:1px solid var(--line);border-radius:11px;background:var(--ground-2);overflow:hidden;display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);background:rgba(42,33,24,.5)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dot.r{background:var(--chili)}.dot.y{background:var(--flare)}.dot.g{background:var(--leaf)}
+.url{margin-left:10px;font:500 11px/1 var(--mono);letter-spacing:.06em;color:var(--faint)}
+.cells{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px;flex:1}
+.cell{border:1px solid var(--line-soft);border-radius:8px;padding:12px;background:rgba(21,16,12,.5)}
+.cell.wide{grid-column:span 2}
+.ct{font-size:14px;font-weight:700;color:var(--ink)}
+.cd{font-size:11.5px;line-height:1.6;color:var(--ink-2);margin-top:5px}
+.side{flex:.9;display:flex;flex-direction:column;gap:12px}
+.mirror{flex:1}
+.ghost{border:1px dashed var(--line);border-radius:9px;padding:13px 15px;color:var(--faint);font-size:12.5px;display:flex;flex-direction:column;gap:4px;position:relative}
+.ghost .x{position:absolute;right:13px;top:9px;color:var(--chili);font:700 18px/1 var(--mono)}
+.gsub{font-size:11.5px;color:var(--faint);line-height:1.5}
+</style>
+</head>
+<body>
+<div class="stage">
+  <p class="eyebrow">知己工具箱 · 心镜 · 本地优先</p>
+  <h1>数据不出浏览器，也不经过服务器</h1>
+  <p class="lead">纯前端、零后端、BYOK：结果、API Key 与对话历史只存在 localStorage。</p>
+  <div class="body">
+
+  <div class="main">
+    <div class="browser">
+      <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="url">本地页面 · 0 网络请求 · 数据只在 localStorage</span></div>
+      <div class="cells">
+        <div class="cell"><div class="ct">MBTI 性格测试</div><div class="cd">四维偏好，是描述的语言，不是判刑标签</div></div>
+        <div class="cell"><div class="ct">OH 卡探索</div><div class="cd">89 张图卡 + 88 张文字卡，没有标准答案</div></div>
+        <div class="cell"><div class="ct">八字排盘</div><div class="cd">tyme4ts 四柱干支；不宣称预测命运</div></div>
+        <div class="cell"><div class="ct">紫微斗数</div><div class="cd">iztro 十二宫、主星庙旺与大限</div></div>
+        <div class="cell wide"><div class="ct">AI 教练 · GROW</div><div class="cd">Goal / Reality / Options / Will：只问有力的问题；BYOK，Key 只存本地，浏览器直连模型服务商</div></div>
+      </div>
+    </div>
+    <div class="side">
+      <div class="node hot mirror">
+        <div class="num">心镜 · OH-MindMirror</div>
+        <div class="t">抽两张牌，7,832 种组合</div>
+        <div class="d">89 图卡 × 88 文字卡。Gemini 多模态能看见牌面细节来提问；模型不支持视觉时自动降级为纯文本引导。没有 Key 也能抽卡、写心语、导出 PNG 卡片。</div>
+      </div>
+      <div class="ghost"><span class="x">×</span><span>服务器 / 后端</span><span class="gsub">没有账号表，也没有地方偷存你的 MBTI、八字或对话</span></div>
+    </div>
+  </div>
+  <div class="chips">
+    <span class="chip ok">零账号</span><span class="chip ok">零后端</span><span class="chip ok">API Key 只在本地</span>
+    <span class="chip">导出 JSON 自己带走</span><span class="chip">MIT 开源，可自己审计</span>
+  </div>
+  </div>
+  <div class="foot">
+    <span>镜影探索 · aquor.space</span>
+    <span>Jim-purch</span>
+  </div>
+</div>
+</body>
+</html>

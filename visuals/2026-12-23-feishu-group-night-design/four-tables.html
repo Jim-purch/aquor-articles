@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>aquor.space · 一个群，四张桌</title>
+<style>
+
+:root{--ground:#15100c;--ground-2:#1e1711;--ground-3:#2a2118;--ink:#f3e9d6;--ink-2:#d9cbb6;--faint:#a6947f;--line:#3b2d20;--line-soft:#2a1f16;--flare:#f2b53a;--chili:#e2593a;--leaf:#93b86e;--sans:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;--mono:"SF Mono","Geist Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--ground);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{background-image:repeating-linear-gradient(to bottom,rgba(243,233,214,.022) 0 1px,transparent 1px 4px)}
+.stage{position:relative;width:1280px;height:720px;padding:44px 56px 24px;display:flex;flex-direction:column}
+.eyebrow{margin:0;font:500 12px/1 var(--mono);letter-spacing:.16em;color:var(--flare)}
+h1{margin:12px 0 0;font-size:42px;line-height:1.14;font-weight:900;letter-spacing:-.02em;color:var(--ink)}
+.lead{margin:10px 0 0;color:var(--ink-2);font-size:15.5px;line-height:1.7;max-width:58em}
+.body{flex:1;min-height:0;margin-top:20px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.foot{display:flex;justify-content:space-between;margin-top:10px;font:500 11px/1 var(--mono);letter-spacing:.08em;color:var(--faint)}
+code{font-family:var(--mono);font-size:.92em;color:var(--flare)}
+.node{background:var(--ground-2);border:1px solid var(--line);border-radius:9px;padding:14px 15px;position:relative}
+.node.hot{border-color:rgba(226,89,58,.6)}
+.node.ok{border-color:rgba(147,184,110,.55)}
+.num{font:600 11px/1 var(--mono);letter-spacing:.14em;color:var(--flare)}
+.t{font-size:15.5px;font-weight:700;margin-top:8px;line-height:1.35}
+.d{font-size:12.5px;line-height:1.65;color:var(--ink-2);margin-top:6px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--ground-2);font-size:12.5px;color:var(--ink-2);line-height:1.25;white-space:nowrap}
+.chip.hot{border-color:rgba(226,89,58,.55);color:var(--ink)}
+.chip.ok{border-color:rgba(147,184,110,.5);color:var(--ink)}
+.chips{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.arrow{color:var(--faint);font-size:16px}
+.grow{flex:1}
+
+.chat{display:flex;align-items:center;gap:10px}
+.bubble{padding:8px 14px;border-radius:14px;font-size:13px;border:1px solid var(--line);background:var(--ground-2);color:var(--ink)}
+.bubble.user{border-color:rgba(242,181,58,.55);color:var(--flare)}
+.cmsg{font-size:12px;color:var(--faint);margin-left:6px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card{min-height:172px}
+</style>
+</head>
+<body>
+<div class="stage">
+  <p class="eyebrow">群游之夜 · 飞书群 · 四套模板</p>
+  <h1>一个群，四张桌</h1>
+  <p class="lead">人不用出群：群里 @机器人 开始，主持人按模板入座，结束后退场。</p>
+  <div class="body">
+
+  <div class="chat">
+    <span class="bubble user">@机器人 开始</span>
+    <span class="arrow">→</span>
+    <span class="bubble">今晚开哪一桌？</span>
+    <span class="cmsg">不用装 App、不用注册、不用发房间号</span>
+  </div>
+  <div class="grid4">
+    <div class="node card"><div class="num">TEMPLATE 01</div><div class="t">文字冒险 · 主持人</div><div class="d">世界观开场，每轮 2–4 段剧情，给 3 个行动方向；冷场时用剧情事件把掉线的人卷进来。</div></div>
+    <div class="node card hot"><div class="num">TEMPLATE 02</div><div class="t">狼人杀 · 法官</div><div class="d">夜晚 @ 对应玩家行动；白天发言 → 投票 → 放逐；判词要短，绝不泄底牌。</div></div>
+    <div class="node card"><div class="num">TEMPLATE 03</div><div class="t">海龟汤 · 煲汤人</div><div class="d">只回答「是 / 不是 / 无关」，直到有人逼近汤底；离奇也不渲染血腥细节。</div></div>
+    <div class="node card"><div class="num">TEMPLATE 04</div><div class="t">话题夜谈 · 主持</div><div class="d">抛话题、把话递给平时搭话少的人；冷了自然换；结束时轻快盘点今晚。</div></div>
+  </div>
+  <div class="chips">
+    <span class="chip hot">未 @ 不插话</span>
+    <span class="chip">指令只有：开始 / 总结 / 结束</span>
+    <span class="chip">收场后机器人下线；它当群主就自动解散</span>
+    <span class="chip">模型池轮转：报错冷却，自动切下一个</span>
+    <span class="chip">群主永远是真实用户</span>
+  </div>
+  </div>
+  <div class="foot">
+    <span>镜影探索 · aquor.space</span>
+    <span>Jim-purch</span>
+  </div>
+</div>
+</body>
+</html>

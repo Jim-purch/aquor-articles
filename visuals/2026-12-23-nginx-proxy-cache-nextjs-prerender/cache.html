@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>aquor.space · nginx proxy_cache</title>
+<style>
+
+:root{--ground:#15100c;--ground-2:#1e1711;--ink:#f3e9d6;--ink-2:#d9cbb6;--faint:#a6947f;--line:#3b2d20;--line-soft:#2a1f16;--flare:#f2b53a;--chili:#e2593a;--leaf:#93b86e;--sans:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;--mono:"SF Mono","Geist Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--ground);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{background-image:repeating-linear-gradient(to bottom,rgba(243,233,214,.022) 0 1px,transparent 1px 4px)}
+.stage{position:relative;width:1280px;height:720px;padding:42px 56px 24px;display:flex;flex-direction:column}
+.eyebrow{margin:0;font:500 12px/1 var(--mono);letter-spacing:.16em;color:var(--flare)}
+h1{margin:11px 0 0;font-size:38px;line-height:1.14;font-weight:900;letter-spacing:-.02em;color:var(--ink)}
+.lead{margin:9px 0 0;color:var(--ink-2);font-size:15px;line-height:1.7;max-width:60em}
+.body{flex:1;min-height:0;margin-top:16px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.foot{display:flex;justify-content:space-between;margin-top:8px;font:500 11px/1 var(--mono);letter-spacing:.08em;color:var(--faint)}
+code{font-family:var(--mono);font-size:.92em;color:var(--flare)}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--ground-2);font-size:12.5px;color:var(--ink-2);line-height:1.25;white-space:nowrap}
+.chip.ok{border-color:rgba(147,184,110,.5);color:var(--ink)}
+.chip.hot{border-color:rgba(226,89,58,.55);color:var(--ink)}
+.chips{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.node{background:var(--ground-2);border:1px solid var(--line);border-radius:9px;padding:13px 15px;position:relative}
+.num{font:600 11px/1 var(--mono);letter-spacing:.14em;color:var(--flare)}
+.t{font-size:15.5px;font-weight:700;margin-top:7px;line-height:1.35}
+.d{font-size:12px;line-height:1.6;color:var(--ink-2);margin-top:6px}
+
+.scene{position:relative;width:1168px;height:342px;margin:0 auto}
+.node{position:absolute}
+.nb{left:0;top:60px;width:200px;height:160px}
+.ng{left:330px;top:36px;width:340px;height:206px;animation:ngpulse 6s linear infinite}
+.no{left:828px;top:60px;width:250px;height:160px}
+.nb .t,.no .t{font-size:17px}
+.link{position:absolute;top:196px;height:1px;border-top:1px dashed #3b2d20}
+.link1{left:204px;width:122px}
+.link2{left:674px;width:150px}
+.pkt{position:absolute;top:183px;height:26px;padding:0 10px;border-radius:13px;font:600 11px/24px var(--mono);letter-spacing:.02em;white-space:nowrap;z-index:5}
+.pktA{left:206px;background:rgba(226,89,58,.18);border:1px solid var(--chili);color:#ffd9cf;animation:moveA 6s linear infinite}
+.pktB{left:206px;background:rgba(242,181,58,.16);border:1px solid var(--flare);color:#ffe8b8;animation:moveB 6s linear infinite}
+@keyframes moveA{
+ 0%,3.5%{transform:translateX(0);opacity:0}
+ 4%{transform:translateX(0);opacity:1}
+ 17%{transform:translateX(110px);opacity:1}
+ 19%{transform:translateX(110px);opacity:0}
+ 23%{transform:translateX(110px);opacity:0}
+ 24%{transform:translateX(110px);opacity:1}
+ 37%{transform:translateX(0);opacity:1}
+ 39%{transform:translateX(0);opacity:0}
+ 100%{transform:translateX(0);opacity:0}
+}
+@keyframes moveB{
+ 0%,43%{transform:translateX(0);opacity:0}
+ 44%{transform:translateX(0);opacity:1}
+ 57%{transform:translateX(618px);opacity:1}
+ 59%{transform:translateX(618px);opacity:0}
+ 62%{transform:translateX(618px);opacity:0}
+ 63%{transform:translateX(618px);opacity:1}
+ 75%{transform:translateX(0);opacity:1}
+ 77%{transform:translateX(0);opacity:0}
+ 100%{transform:translateX(0);opacity:0}
+}
+.badge{position:absolute;left:352px;padding:6px 11px;border-radius:6px;font:600 11.5px/1.4 var(--mono);letter-spacing:.02em;white-space:nowrap}
+.badge.hit{top:254px;background:rgba(226,89,58,.12);border:1px solid rgba(226,89,58,.55);color:#ffc9ba;animation:hit 6s linear infinite}
+.badge.miss{top:254px;background:rgba(242,181,58,.1);border:1px solid rgba(242,181,58,.55);color:#ffe2a8;animation:miss 6s linear infinite}
+@keyframes hit{0%,18%{opacity:0}20%{opacity:1}37%{opacity:1}41%,100%{opacity:0}}
+@keyframes miss{0%,47%{opacity:0}49%{opacity:1}58%{opacity:1}62%,100%{opacity:0}}
+.res{position:absolute;left:0;top:238px;width:300px;font-size:12.5px;line-height:1.55;padding:8px 11px;border-radius:7px}
+.res b{display:block;font-size:12.5px}
+.res small{font-family:var(--mono);font-size:10.5px;letter-spacing:.02em;opacity:.85}
+.res.old{border:1px solid rgba(226,89,58,.5);background:rgba(226,89,58,.07);color:#ffc9ba;animation:resOld 6s linear infinite}
+.res.new{border:1px solid rgba(147,184,110,.55);background:rgba(147,184,110,.07);color:#dcecc9;animation:resNew 6s linear infinite}
+@keyframes resOld{0%,35%{opacity:0}38%{opacity:1}47%{opacity:1}51%,100%{opacity:0}}
+@keyframes resNew{0%,72%{opacity:0}75%{opacity:1}96%{opacity:1}99%,100%{opacity:0}}
+.smaxage{margin-top:9px;font:600 11.5px/1.5 var(--mono);color:var(--flare);letter-spacing:.02em;white-space:nowrap}
+@keyframes ngpulse{0%,54%{box-shadow:0 0 0 0 rgba(242,181,58,0)}58%{box-shadow:0 0 0 3px rgba(242,181,58,.28)}64%{box-shadow:0 0 0 0 rgba(242,181,58,0)}100%{box-shadow:0 0 0 0 rgba(242,181,58,0)}}
+.fix{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:2px;opacity:0;animation:fixin 6s linear infinite}
+@keyframes fixin{0%,69%{opacity:0;transform:translateY(6px)}76%{opacity:1;transform:translateY(0)}96%{opacity:1;transform:translateY(0)}99%,100%{opacity:0;transform:translateY(0)}}
+.fix .code{font:600 15px/1.4 var(--mono);color:var(--leaf);border:1px solid rgba(147,184,110,.55);background:rgba(147,184,110,.07);border-radius:8px;padding:10px 14px}
+.fix .how{font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.fix .how b{color:var(--ink)}
+@media (prefers-reduced-motion: reduce){.pktA{animation:none;opacity:0}.pktB{animation:none;opacity:0}.fix{animation:none;opacity:1}}
+</style>
+</head>
+<body>
+<div class="stage">
+  <p class="eyebrow">nginx · proxy_cache · Next.js</p>
+  <h1>nginx 缓存了一年，<code>?cb=</code> 才看见新页面</h1>
+  <p class="lead">pm2 已经 reload、本机 3002 拿到的是新版本；域名却还是旧 chunk、旧 etag——<code>s-maxage=31536000</code> 是写给共享缓存的，而反向代理就是共享缓存。</p>
+  <div class="body">
+    <div class="scene">
+      <div class="link link1"></div>
+      <div class="link link2"></div>
+
+      <div class="node nb">
+        <div class="num">BROWSER</div>
+        <div class="t">浏览器</div>
+        <div class="d">访问 https://www.aquor.space</div>
+      </div>
+      <div class="node ng">
+        <div class="num">NGINX · SHARED CACHE</div>
+        <div class="t">proxy_cache cache_one</div>
+        <div class="d">宝塔全局 <code>/www/server/nginx/conf/proxy.conf</code> 默认开启；<code>location /</code> 没写 <code>proxy_cache off</code>。</div>
+        <div class="smaxage">s-maxage=31536000 → 缓存 365 天</div>
+      </div>
+      <div class="node no">
+        <div class="num">ORIGIN</div>
+        <div class="t">Next · 127.0.0.1:3002</div>
+        <div class="d">第二次发布后已经是 v2 新页面</div>
+      </div>
+
+      <div class="pkt pktA">GET /</div>
+      <div class="pkt pktB">GET /?cb=1735…</div>
+      <div class="badge hit">HIT 缓存 · 返回旧页面 v1</div>
+      <div class="badge miss">不同 key · 透传到源站</div>
+      <div class="res old"><b>拿到：旧页面 v1</b><small>旧 chunk 名 · 旧 etag · 旧文案</small></div>
+      <div class="res new"><b>拿到：新页面 v2</b><small>加随机参数绕过缓存后，源站确实是新的</small></div>
+    </div>
+    <div class="fix">
+      <span class="code">location / { proxy_cache off; }</span>
+      <span class="how"><b>再 nginx -s reload</b>，并清空 <code>/www/server/nginx/proxy_cache_dir/*</code><br>静态资源文件名带哈希，不需要代理缓存；要防的只是 HTML。</span>
+    </div>
+  </div>
+  <div class="foot">
+    <span>镜影探索 · aquor.space</span>
+    <span>Jim-purch</span>
+  </div>
+</div>
+</body>
+</html>

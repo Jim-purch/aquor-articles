@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>aquor.space · 把三分钟的讲述，留成一本可以翻旧的书</title>
+<style>
+
+:root{--ground:#15100c;--ground-2:#1e1711;--ground-3:#2a2118;--ink:#f3e9d6;--ink-2:#d9cbb6;--faint:#a6947f;--line:#3b2d20;--line-soft:#2a1f16;--flare:#f2b53a;--chili:#e2593a;--leaf:#93b86e;--sans:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;--mono:"SF Mono","Geist Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--ground);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{background-image:repeating-linear-gradient(to bottom,rgba(243,233,214,.022) 0 1px,transparent 1px 4px)}
+.stage{position:relative;width:1280px;height:720px;padding:44px 56px 24px;display:flex;flex-direction:column}
+.eyebrow{margin:0;font:500 12px/1 var(--mono);letter-spacing:.16em;color:var(--flare)}
+h1{margin:12px 0 0;font-size:42px;line-height:1.14;font-weight:900;letter-spacing:-.02em;color:var(--ink)}
+.lead{margin:10px 0 0;color:var(--ink-2);font-size:15.5px;line-height:1.7;max-width:58em}
+.body{flex:1;min-height:0;margin-top:20px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.foot{display:flex;justify-content:space-between;margin-top:10px;font:500 11px/1 var(--mono);letter-spacing:.08em;color:var(--faint)}
+code{font-family:var(--mono);font-size:.92em;color:var(--flare)}
+.node{background:var(--ground-2);border:1px solid var(--line);border-radius:9px;padding:14px 15px;position:relative}
+.node.hot{border-color:rgba(226,89,58,.6)}
+.node.ok{border-color:rgba(147,184,110,.55)}
+.num{font:600 11px/1 var(--mono);letter-spacing:.14em;color:var(--flare)}
+.t{font-size:15.5px;font-weight:700;margin-top:8px;line-height:1.35}
+.d{font-size:12.5px;line-height:1.65;color:var(--ink-2);margin-top:6px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--ground-2);font-size:12.5px;color:var(--ink-2);line-height:1.25;white-space:nowrap}
+.chip.hot{border-color:rgba(226,89,58,.55);color:var(--ink)}
+.chip.ok{border-color:rgba(147,184,110,.5);color:var(--ink)}
+.chips{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.arrow{color:var(--faint);font-size:16px}
+.grow{flex:1}
+
+.flow4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.book{border:1px solid var(--line);border-radius:9px;padding:14px 16px;background:rgba(30,23,17,.6);display:flex;align-items:center;gap:14px}
+.book-label{font:600 11px/1.4 var(--mono);letter-spacing:.12em;color:var(--flare);white-space:nowrap}
+.book-row{display:flex;gap:7px;flex-wrap:wrap;flex:1}
+.book-out{display:flex;flex-direction:column;align-items:flex-end;font-size:12.5px;color:var(--ink);white-space:nowrap}
+.book-out small{font:500 10.5px/1.4 var(--mono);color:var(--faint);letter-spacing:.06em;margin-top:4px}
+.book .chip{padding:6px 10px;font-size:12px}
+.chip.redline{border-color:rgba(226,89,58,.5);position:relative;padding-left:11px}
+.chip.redline::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--chili)}
+</style>
+</head>
+<body>
+<div class="stage">
+  <p class="eyebrow">回声信箱 · 产品草图（筹备中）</p>
+  <h1>把三分钟的讲述，留成一本可以翻旧的书</h1>
+  <p class="lead">给子女用的访谈工具：长辈端不注册，一次只聊十分钟；不编造、不克隆声音、不追问。</p>
+  <div class="body">
+
+  <div class="flow4">
+    <div class="node"><div class="num">01 · 建书</div><div class="t">子女填一本「书」</div><div class="d">称呼、家乡、想聊的几个阶段；也可以直接用默认提纲。</div></div>
+    <div class="node"><div class="num">02 · 开讲</div><div class="t">长辈扫码，大字三问</div><div class="d">不需要注册和打字，屏幕上只有今天想聊的问题和录音键。</div></div>
+    <div class="node hot"><div class="num">03 · 录音</div><div class="t">一次只聊十分钟</div><div class="d">1–3 个具体问题；可以暂停，下次接着来。「不想说」被尊重。</div></div>
+    <div class="node"><div class="num">04 · 成稿</div><div class="t">逐字稿 + 故事稿</div><div class="d">一份保留停顿与口头禅；一份只去赘词，不改事实、不润色成文学腔。</div></div>
+  </div>
+  <div class="book">
+    <div class="book-label">成书 · 六章</div>
+    <div class="book-row">
+      <span class="chip">童年与家</span><span class="chip">读书或学手艺</span><span class="chip">工作和时代</span>
+      <span class="chip">成家</span><span class="chip">我们</span><span class="chip">想留给后辈的话</span>
+    </div>
+    <div class="book-out">PDF / 纸质书<small>默认只有家人可见</small></div>
+  </div>
+  <div class="chips">
+    <span class="chip redline">不编造：听不清就标注，让家人校对</span>
+    <span class="chip redline">不做声音克隆 / 数字人</span>
+    <span class="chip redline">不追日活，不做连续打卡</span>
+    <span class="chip">长者优先：大字 · 录音 · 暂停</span>
+    <span class="chip">删除就是真的删除</span>
+  </div>
+  </div>
+  <div class="foot">
+    <span>镜影探索 · aquor.space</span>
+    <span>Jim-purch</span>
+  </div>
+</div>
+</body>
+</html>

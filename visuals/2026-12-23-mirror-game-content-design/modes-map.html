@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>aquor.space · 四种距离，两套玩法，160 张卡与 288 道题</title>
+<style>
+
+:root{--ground:#15100c;--ground-2:#1e1711;--ground-3:#2a2118;--ink:#f3e9d6;--ink-2:#d9cbb6;--faint:#a6947f;--line:#3b2d20;--line-soft:#2a1f16;--flare:#f2b53a;--chili:#e2593a;--leaf:#93b86e;--sans:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;--mono:"SF Mono","Geist Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--ground);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{background-image:repeating-linear-gradient(to bottom,rgba(243,233,214,.022) 0 1px,transparent 1px 4px)}
+.stage{position:relative;width:1280px;height:720px;padding:44px 56px 24px;display:flex;flex-direction:column}
+.eyebrow{margin:0;font:500 12px/1 var(--mono);letter-spacing:.16em;color:var(--flare)}
+h1{margin:12px 0 0;font-size:42px;line-height:1.14;font-weight:900;letter-spacing:-.02em;color:var(--ink)}
+.lead{margin:10px 0 0;color:var(--ink-2);font-size:15.5px;line-height:1.7;max-width:58em}
+.body{flex:1;min-height:0;margin-top:20px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.foot{display:flex;justify-content:space-between;margin-top:10px;font:500 11px/1 var(--mono);letter-spacing:.08em;color:var(--faint)}
+code{font-family:var(--mono);font-size:.92em;color:var(--flare)}
+.node{background:var(--ground-2);border:1px solid var(--line);border-radius:9px;padding:14px 15px;position:relative}
+.node.hot{border-color:rgba(226,89,58,.6)}
+.node.ok{border-color:rgba(147,184,110,.55)}
+.num{font:600 11px/1 var(--mono);letter-spacing:.14em;color:var(--flare)}
+.t{font-size:15.5px;font-weight:700;margin-top:8px;line-height:1.35}
+.d{font-size:12.5px;line-height:1.65;color:var(--ink-2);margin-top:6px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--ground-2);font-size:12.5px;color:var(--ink-2);line-height:1.25;white-space:nowrap}
+.chip.hot{border-color:rgba(226,89,58,.55);color:var(--ink)}
+.chip.ok{border-color:rgba(147,184,110,.5);color:var(--ink)}
+.chips{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.arrow{color:var(--faint);font-size:16px}
+.grow{flex:1}
+
+.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.mode .t{font-size:17px}
+.tiers{display:flex;gap:6px;margin-top:10px}
+.tiers span{font:500 10.5px/1 var(--mono);padding:5px 8px;border:1px solid var(--line);border-radius:4px;color:var(--ink-2);background:rgba(21,16,12,.4)}
+.tiers span:nth-child(1){border-color:rgba(147,184,110,.45)}
+.tiers span:nth-child(2){border-color:rgba(242,181,58,.45)}
+.tiers span:nth-child(3){border-color:rgba(226,89,58,.55);color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{border:1px solid var(--line);border-radius:9px;padding:13px 16px;background:var(--ground-2)}
+.stat.hot{border-color:rgba(226,89,58,.55)}
+.big{font:900 32px/1 var(--sans);color:var(--ink)}
+.big small{font:500 11.5px/1 var(--mono);color:var(--faint);margin-left:8px;letter-spacing:.06em}
+.sd{font-size:12px;color:var(--ink-2);margin-top:8px;line-height:1.55}
+</style>
+</head>
+<body>
+<div class="stage">
+  <p class="eyebrow">镜影照见 · 内容与机制</p>
+  <h1>四种距离，两套玩法，160 张卡与 288 道题</h1>
+  <p class="lead">同一套「把评判拿掉」的内容工程：按关系分模式，抽卡往下潜，命题在地图上走。</p>
+  <div class="body">
+
+  <div class="modes">
+    <div class="node mode"><div class="num">01 · 1 人</div><div class="t">独自探索</div><div class="tiers"><span>觉察</span><span>梳理</span><span>沉淀</span></div><div class="d">每题答两次：真实的我 vs 理想的我，一起翻开看差距。</div></div>
+    <div class="node mode"><div class="num">02 · 2–10 人</div><div class="t">朋友互动</div><div class="tiers"><span>共鸣</span><span>揭示</span><span>镜映</span></div><div class="d">各自作答、同时翻开，没有标准答案可以参照。</div></div>
+    <div class="node mode"><div class="num">03 · 2 人</div><div class="t">亲子问答</div><div class="tiers"><span>破冰</span><span>联结</span><span>换位</span></div><div class="d">不带成绩排名与说教；每张百搭牌都有语言替代。</div></div>
+    <div class="node mode"><div class="num">04 · 2 人</div><div class="t">伴侣交流</div><div class="tiers"><span>感知</span><span>联结</span><span>反思</span></div><div class="d">不测试谁更爱谁，只练习好好说话。</div></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="big">160<small>张原创卡</small></div><div class="sd">每模式 40 张 = 12 + 12 + 8 问卡，加 8 张百搭牌</div></div>
+    <div class="stat"><div class="big">288<small>道命题</small></div><div class="sd">每模式 4 套 × 18 题：底线 / 关键 / 差异 / 开放</div></div>
+    <div class="stat hot"><div class="big">40<small>格地图</small></div><div class="sd">1–20 一致加分；21–40 之后，不一致反而加分</div></div>
+  </div>
+  <div class="chips">
+    <span class="chip hot">黄灯：换一张更轻松的卡</span>
+    <span class="chip hot">红灯：跳过，不问原因</span>
+    <span class="chip">落幕 A 专属镜映 · B 洞见提炼 · C 留白落幕</span>
+    <span class="chip">check_content.py 发布前校验</span>
+  </div>
+  </div>
+  <div class="foot">
+    <span>镜影探索 · aquor.space</span>
+    <span>Jim-purch</span>
+  </div>
+</div>
+</body>
+</html>

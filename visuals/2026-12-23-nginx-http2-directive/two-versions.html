@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>aquor.space · 一句 http2，两个版本段</title>
+<style>
+
+:root{--ground:#15100c;--ground-2:#1e1711;--ground-3:#2a2118;--ink:#f3e9d6;--ink-2:#d9cbb6;--faint:#a6947f;--line:#3b2d20;--line-soft:#2a1f16;--flare:#f2b53a;--chili:#e2593a;--leaf:#93b86e;--sans:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;--mono:"SF Mono","Geist Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--ground);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{background-image:repeating-linear-gradient(to bottom,rgba(243,233,214,.022) 0 1px,transparent 1px 4px)}
+.stage{position:relative;width:1280px;height:720px;padding:44px 56px 24px;display:flex;flex-direction:column}
+.eyebrow{margin:0;font:500 12px/1 var(--mono);letter-spacing:.16em;color:var(--flare)}
+h1{margin:12px 0 0;font-size:42px;line-height:1.14;font-weight:900;letter-spacing:-.02em;color:var(--ink)}
+.lead{margin:10px 0 0;color:var(--ink-2);font-size:15.5px;line-height:1.7;max-width:58em}
+.body{flex:1;min-height:0;margin-top:20px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.foot{display:flex;justify-content:space-between;margin-top:10px;font:500 11px/1 var(--mono);letter-spacing:.08em;color:var(--faint)}
+code{font-family:var(--mono);font-size:.92em;color:var(--flare)}
+.node{background:var(--ground-2);border:1px solid var(--line);border-radius:9px;padding:14px 15px;position:relative}
+.node.hot{border-color:rgba(226,89,58,.6)}
+.node.ok{border-color:rgba(147,184,110,.55)}
+.num{font:600 11px/1 var(--mono);letter-spacing:.14em;color:var(--flare)}
+.t{font-size:15.5px;font-weight:700;margin-top:8px;line-height:1.35}
+.d{font-size:12.5px;line-height:1.65;color:var(--ink-2);margin-top:6px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--ground-2);font-size:12.5px;color:var(--ink-2);line-height:1.25;white-space:nowrap}
+.chip.hot{border-color:rgba(226,89,58,.55);color:var(--ink)}
+.chip.ok{border-color:rgba(147,184,110,.5);color:var(--ink)}
+.chips{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.arrow{color:var(--faint);font-size:16px}
+.grow{flex:1}
+
+.pairs2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.panel{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--ground-2)}
+.panel.hot{border-color:rgba(226,89,58,.55)}
+.phead{display:flex;justify-content:space-between;align-items:center}
+.badge{font:600 12px/1 var(--mono);letter-spacing:.08em;color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:6px 10px;background:rgba(21,16,12,.5)}
+.verdict{font:600 11px/1 var(--mono);letter-spacing:.1em;color:var(--faint)}
+.verdict.hot{color:var(--chili)}
+.code{font:600 16px/1.4 var(--mono);color:var(--flare);background:rgba(21,16,12,.65);border:1px solid var(--line-soft);border-radius:7px;padding:12px 14px;margin:13px 0}
+.pd{font-size:12.5px;line-height:1.65;color:var(--ink-2)}
+.pd em{font-style:normal;color:#f0a08c;font-family:var(--mono);font-size:11.5px}
+.warn{border:1px solid rgba(226,89,58,.45);border-radius:9px;padding:15px 16px;background:rgba(226,89,58,.05)}
+.wtitle{font:600 11px/1 var(--mono);letter-spacing:.14em;color:var(--chili);margin-bottom:12px}
+.wrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:11px}
+</style>
+</head>
+<body>
+<div class="stage">
+  <p class="eyebrow">nginx · HTTP/2 · WebSocket</p>
+  <h1>一句 http2，两个版本段</h1>
+  <p class="lead">nginx 1.24 只认旧写法；而 HTTP/2 是按端口协商的，会顺手把 WebSocket 升级拦掉。</p>
+  <div class="body">
+
+  <div class="pairs2">
+    <div class="panel">
+      <div class="phead"><span class="badge">nginx ≥ 1.25.1</span><span class="verdict">新指令</span></div>
+      <div class="code">http2 on;</div>
+      <div class="pd">按 server 块写，新版本认；落到 1.24 上 `nginx -t` 直接报 <em>unknown directive "http2"</em>。</div>
+    </div>
+    <div class="panel hot">
+      <div class="phead"><span class="badge">nginx 1.24 · baota-server</span><span class="verdict hot">旧写法</span></div>
+      <div class="code">listen 443 ssl http2;</div>
+      <div class="pd">1.25.1 起废弃。同端口已有别的 vhost 开 h2 时，本 vhost 写 <code>listen 443 ssl;</code> 就够了——HTTP/2 按端口协商，不按 server 块。</div>
+    </div>
+  </div>
+  <div class="warn">
+    <div class="wtitle">同一端口协商到 h2 之后</div>
+    <div class="wrow">
+      <span class="chip">Connection: Upgrade</span><span class="chip">Upgrade: websocket</span>
+      <span class="arrow">→</span><span class="chip hot">HTTP/2 没有这两个头</span>
+      <span class="arrow">→</span><span class="chip hot">/ws/ 升级请求被丢 → 404</span>
+    </div>
+    <div class="pd">自检强制 HTTP/1.1：<code>curl --http1.1 -H "Connection: Upgrade" -H "Upgrade: websocket" …</code>，返回 101 或 4xx 才算进了应用层。</div>
+  </div>
+  <div class="chips">
+    <span class="chip">模板落到服务器前先跑 nginx -t</span>
+    <span class="chip">本地能过的配置 ≠ 线上那台也能过</span>
+  </div>
+  </div>
+  <div class="foot">
+    <span>镜影探索 · aquor.space</span>
+    <span>Jim-purch</span>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>aquor.space · @source 相对的是 CSS 文件自己</title>
+<style>
+
+:root{--ground:#15100c;--ground-2:#1e1711;--ground-3:#2a2118;--ink:#f3e9d6;--ink-2:#d9cbb6;--faint:#a6947f;--line:#3b2d20;--line-soft:#2a1f16;--flare:#f2b53a;--chili:#e2593a;--leaf:#93b86e;--sans:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;--mono:"SF Mono","Geist Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--ground);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{background-image:repeating-linear-gradient(to bottom,rgba(243,233,214,.022) 0 1px,transparent 1px 4px)}
+.stage{position:relative;width:1280px;height:720px;padding:44px 56px 24px;display:flex;flex-direction:column}
+.eyebrow{margin:0;font:500 12px/1 var(--mono);letter-spacing:.16em;color:var(--flare)}
+h1{margin:12px 0 0;font-size:42px;line-height:1.14;font-weight:900;letter-spacing:-.02em;color:var(--ink)}
+.lead{margin:10px 0 0;color:var(--ink-2);font-size:15.5px;line-height:1.7;max-width:58em}
+.body{flex:1;min-height:0;margin-top:20px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.foot{display:flex;justify-content:space-between;margin-top:10px;font:500 11px/1 var(--mono);letter-spacing:.08em;color:var(--faint)}
+code{font-family:var(--mono);font-size:.92em;color:var(--flare)}
+.node{background:var(--ground-2);border:1px solid var(--line);border-radius:9px;padding:14px 15px;position:relative}
+.node.hot{border-color:rgba(226,89,58,.6)}
+.node.ok{border-color:rgba(147,184,110,.55)}
+.num{font:600 11px/1 var(--mono);letter-spacing:.14em;color:var(--flare)}
+.t{font-size:15.5px;font-weight:700;margin-top:8px;line-height:1.35}
+.d{font-size:12.5px;line-height:1.65;color:var(--ink-2);margin-top:6px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--ground-2);font-size:12.5px;color:var(--ink-2);line-height:1.25;white-space:nowrap}
+.chip.hot{border-color:rgba(226,89,58,.55);color:var(--ink)}
+.chip.ok{border-color:rgba(147,184,110,.5);color:var(--ink)}
+.chips{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.arrow{color:var(--faint);font-size:16px}
+.grow{flex:1}
+
+.main3{display:flex;gap:16px;align-items:stretch}
+.tree{flex:1.25;border:1px solid var(--line);border-radius:9px;padding:14px 18px;background:var(--ground-2);font-family:var(--mono);font-size:13px;line-height:1.85;color:var(--ink-2)}
+.file{display:flex;justify-content:space-between;gap:12px}
+.indent{padding-left:22px}
+.indent2{padding-left:44px;color:var(--ink)}
+.dim{color:var(--faint);font-family:var(--sans);font-size:11.5px}
+.tag{color:var(--flare);font-size:10.5px;border:1px solid rgba(242,181,58,.4);border-radius:4px;padding:2px 7px;font-family:var(--mono);white-space:nowrap;line-height:1.4}
+.pathline{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:11px;padding:9px 12px;border-radius:7px;border:1px solid var(--line)}
+.pathline.ok{border-color:rgba(147,184,110,.55);background:rgba(147,184,110,.06)}
+.pathline.bad{border-color:rgba(226,89,58,.5);background:rgba(226,89,58,.05)}
+.pathline .mono{color:var(--ink);font-size:12px}
+.tick{font-size:11.5px;color:var(--ink-2);font-family:var(--sans);white-space:nowrap}
+.stats2{flex:.85;display:flex;flex-direction:column;gap:9px}
+.srow{display:flex;align-items:baseline;gap:14px;border:1px solid var(--line);border-radius:8px;padding:11px 14px;background:var(--ground-2)}
+.sbig{font:900 32px/1 var(--sans);min-width:70px;color:var(--ink)}
+.sbig.hot{color:var(--chili)}
+.sbig.ok{color:var(--leaf)}
+.stxt{font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.explain{border:1px dashed var(--line);border-radius:8px;padding:10px 13px;font-size:12px;color:var(--faint);line-height:1.65}
+</style>
+</head>
+<body>
+<div class="stage">
+  <p class="eyebrow">Tailwind v4 · monorepo · 踩坑</p>
+  <h1>@source 相对的是 CSS 文件自己</h1>
+  <p class="lead">构建 cwd 是 apps/web，自动探测只扫到一半；@source 写错路径时静默失效，页面只会「看起来像没做完」。</p>
+  <div class="body">
+
+  <div class="main3">
+    <div class="tree">
+      <div class="file"><span>repo/</span></div>
+      <div class="file indent"><span>apps/web/</span><span class="dim">← 构建 cwd，自动探测只扫这里</span></div>
+      <div class="file indent2"><span>src/app/globals.css</span><span class="tag">在这里写 @source</span></div>
+      <div class="file indent"><span>packages/ui/src/</span><span class="dim">组件与 56 个缺失的工具类</span></div>
+      <div class="pathline ok"><span class="mono">@source "../../../../packages/ui/src";</span><span class="tick">✓ 相对这个 CSS 文件</span></div>
+      <div class="pathline bad"><span class="mono">@source "../../packages/ui/src";</span><span class="tick">✕ 按 cwd 推的路径 → 静默失效</span></div>
+    </div>
+    <div class="stats2">
+      <div class="srow"><div class="sbig">218</div><div class="stxt">源码里的类名总数</div></div>
+      <div class="srow"><div class="sbig hot">56</div><div class="stxt">只在 packages/ui 出现、被静默漏掉的类</div></div>
+      <div class="srow"><div class="sbig ok">0</div><div class="stxt">改对相对路径后的缺失数（218/218）</div></div>
+      <div class="explain">为什么迷惑：preflight + 162 个重复类名撑住了基本排版；缺类不报错，页面只是「像没做完」。</div>
+    </div>
+  </div>
+  <div class="chips">
+    <span class="chip">node_modules 在忽略列表，@aquor/ui 符号链接扫不到</span>
+    <span class="chip ok">脚本比对：源码类名 vs 产物选择器，缺一个就失败</span>
+    <span class="chip">@source 指向不存在的目录时静默失效</span>
+  </div>
+  </div>
+  <div class="foot">
+    <span>镜影探索 · aquor.space</span>
+    <span>Jim-purch</span>
+  </div>
+</div>
+</body>
+</html>

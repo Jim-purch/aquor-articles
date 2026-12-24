@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>aquor.space · 镜影照见：四端，一个房间</title>
+<!--
+  aquor-publish · 3D 交互可视化（Three.js 自托管，零外网请求）
+  文章：2026-12-23-mirror-game-engineering-notes（镜影照见的技术底稿）
+-->
+<style>
+  :root {
+    --ground: #15100c; --ground-2: #1e1711; --ink: #f3e9d6; --ink-2: #d9cbb6; --faint: #a6947f;
+    --line: #3b2d20; --flare: #f2b53a; --chili: #e2593a; --leaf: #93b86e;
+    --sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+    --mono: "SF Mono", "Geist Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--ground); color: var(--ink); font-family: var(--sans); overflow: hidden; }
+  #scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+  #scene:active { cursor: grabbing; }
+  .hud { position: absolute; left: clamp(20px, 3.4vw, 44px); top: clamp(16px, 2.8vw, 34px); pointer-events: none; max-width: 70%; }
+  .eyebrow { margin: 0; font: 500 11px/1 var(--mono); letter-spacing: .16em; color: var(--flare); }
+  h1 { margin: 10px 0 0; font-size: clamp(22px, 3vw, 38px); line-height: 1.14; font-weight: 900; letter-spacing: -.02em; }
+  .sub { margin: 9px 0 0; font-size: clamp(12px, 1.25vw, 14px); line-height: 1.6; color: var(--ink-2); max-width: 34em; }
+  .tag {
+    position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 6px; padding: 4px 8px;
+    border: 1px solid var(--line); border-radius: 4px; background: rgba(21,16,12,.78);
+    font: 500 11px/1 var(--mono); letter-spacing: .04em; color: var(--ink-2); white-space: nowrap;
+    pointer-events: none; will-change: transform;
+  }
+  .tag i { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+  .note { position: absolute; left: clamp(20px, 3.4vw, 44px); bottom: clamp(14px, 2.4vw, 24px); font: 500 10.5px/1.7 var(--mono); letter-spacing: .04em; color: var(--faint); pointer-events: none; max-width: 62%; }
+  .note b { color: var(--ink-2); font-weight: 500; }
+  .hint { position: absolute; right: clamp(16px, 3vw, 30px); bottom: clamp(14px, 2.4vw, 24px); font: 500 11px/1 var(--mono); letter-spacing: .08em; color: var(--faint); pointer-events: none; }
+  .fallback { position: absolute; inset: 0; display: none; place-items: center; text-align: center; padding: 24px; color: var(--ink-2); font-size: 14px; }
+  body.no-webgl .fallback { display: grid; }
+  body.no-webgl #scene, body.no-webgl .hint, body.no-webgl .tag { display: none; }
+</style>
+</head>
+<body>
+<canvas id="scene" aria-label="纯前端 3D 示意：四个入口围绕同一个房间状态机旋转"></canvas>
+<div class="hud">
+  <p class="eyebrow">3D · 镜影照见 · 拖动旋转</p>
+  <h1>四端，一个房间</h1>
+  <p class="sub">Web H5、抖音小程序、小红书离线小工具与 MCP 共用同一套规则、同一套内容数据与同一个房间状态机。</p>
+</div>
+<div class="tag" data-key="h5"><i style="background:#f2b53a"></i>Web H5</div>
+<div class="tag" data-key="douyin"><i style="background:#e2593a"></i>抖音小程序</div>
+<div class="tag" data-key="xhs"><i style="background:#93b86e"></i>小红书离线小工具</div>
+<div class="tag" data-key="mcp"><i style="background:#f3e9d6"></i>MCP</div>
+<div class="note"><b>答案加密：</b>房间号派生密钥 + AES-GCM + AAD 绑定 code|round_key|seat · <b>生命周期：</b>未结束 24h 清理，已结束 30 天物理抹除</div>
+<div class="hint">拖动旋转 · 滚轮缩放</div>
+<div class="fallback">当前环境不支持 WebGL，可查看文章中同主题的静态图示。</div>
+
+<script type="module">
+  import * as THREE from "/visuals/vendor/three.module.js";
+
+  const canvas = document.getElementById("scene");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+  } catch (err) {
+    document.body.classList.add("no-webgl");
+    throw err;
+  }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x15100c);
+  scene.fog = new THREE.Fog(0x15100c, 10, 20);
+
+  const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 60);
+  camera.position.set(0, 2.0, 8.6);
+  camera.lookAt(0, -0.1, 0);
+
+  const world = new THREE.Group();
+  world.rotation.set(0.18, 0.62, 0);
+  scene.add(world);
+
+  // 房间：实体盒子的线框 + 一层偏移的辣椒红错位壳
+  const roomGeo = new THREE.BoxGeometry(2.5, 1.75, 2.5);
+  const roomEdges = new THREE.LineSegments(
+    new THREE.EdgesGeometry(roomGeo),
+    new THREE.LineBasicMaterial({ color: 0xf3e9d6, transparent: true, opacity: 0.72 })
+  );
+  world.add(roomEdges);
+
+  const shellEdges = new THREE.LineSegments(
+    new THREE.EdgesGeometry(roomGeo),
+    new THREE.LineBasicMaterial({ color: 0xe2593a, transparent: true, opacity: 0.5 })
+  );
+  shellEdges.position.set(0.16, -0.09, 0.12);
+  world.add(shellEdges);
+
+  // 房间里的 10 个座位（s1..s10）
+  const seatCount = 10;
+  const seatPos = new Float32Array(seatCount * 3);
+  for (let i = 0; i < seatCount; i++) {
+    const a = (i / seatCount) * Math.PI * 2;
+    seatPos[i * 3] = Math.cos(a) * 0.82;
+    seatPos[i * 3 + 1] = -0.74;
+    seatPos[i * 3 + 2] = Math.sin(a) * 0.82;
+  }
+  const seatGeo = new THREE.BufferGeometry();
+  seatGeo.setAttribute("position", new THREE.BufferAttribute(seatPos, 3));
+  world.add(new THREE.Points(seatGeo, new THREE.PointsMaterial({
+    color: 0xf2b53a, size: 0.075, sizeAttenuation: true, transparent: true, opacity: 0.95
+  })));
+  // 座位圈
+  const ringPts = [];
+  for (let i = 0; i <= 64; i++) {
+    const a = (i / 64) * Math.PI * 2;
+    ringPts.push(new THREE.Vector3(Math.cos(a) * 0.82, -0.74, Math.sin(a) * 0.82));
+  }
+  world.add(new THREE.Line(
+    new THREE.BufferGeometry().setFromPoints(ringPts),
+    new THREE.LineBasicMaterial({ color: 0x3b2d20, transparent: true, opacity: 0.9 })
+  ));
+
+  // 四个入口节点：绕房间一周
+  const entrances = [
+    { key: "h5", label: "Web H5", color: 0xf2b53a, pos: new THREE.Vector3(3.6, 0.55, 0.2) },
+    { key: "douyin", label: "抖音小程序", color: 0xe2593a, pos: new THREE.Vector3(0.2, 0.55, 3.6) },
+    { key: "xhs", label: "小红书离线小工具", color: 0x93b86e, pos: new THREE.Vector3(-3.6, 0.55, -0.2) },
+    { key: "mcp", label: "MCP", color: 0xf3e9d6, pos: new THREE.Vector3(-0.2, 0.55, -3.6) },
+  ];
+  const nodeMeshes = [];
+  const labelEls = new Map();
+  const tmp = new THREE.Vector3();
+  document.querySelectorAll(".tag").forEach((el) => labelEls.set(el.dataset.key, el));
+
+  for (const e of entrances) {
+    const geo = new THREE.OctahedronGeometry(0.24, 0);
+    const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: e.color, wireframe: true }));
+    mesh.position.copy(e.pos);
+    world.add(mesh);
+    nodeMeshes.push(mesh);
+
+    const lineGeo = new THREE.BufferGeometry().setFromPoints([e.pos.clone(), new THREE.Vector3(0, 0, 0)]);
+    world.add(new THREE.Line(lineGeo, new THREE.LineBasicMaterial({
+      color: 0x3b2d20, transparent: true, opacity: 0.85, dashed: false
+    })));
+
+    // 节点外一层极淡的面，让入口在暗底上更立体
+    const halo = new THREE.Mesh(
+      new THREE.OctahedronGeometry(0.38, 0),
+      new THREE.MeshBasicMaterial({ color: e.color, wireframe: true, transparent: true, opacity: 0.22 })
+    );
+    halo.position.copy(e.pos);
+    world.add(halo);
+  }
+
+  // 指针拖动 + 滚轮缩放
+  let dragging = false;
+  let lastX = 0, lastY = 0;
+  let targetRotX = 0.18, targetRotY = 0.62;
+  let zoom = 8.6;
+  canvas.addEventListener("pointerdown", (e) => {
+    dragging = true; lastX = e.clientX; lastY = e.clientY; canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    targetRotY += (e.clientX - lastX) * 0.006;
+    targetRotX += (e.clientY - lastY) * 0.004;
+    targetRotX = Math.max(-0.9, Math.min(0.9, targetRotX));
+    lastX = e.clientX; lastY = e.clientY;
+    if (reducedMotion) { world.rotation.set(targetRotX, targetRotY, 0); render(); }
+  });
+  canvas.addEventListener("pointerup", (e) => { dragging = false; canvas.releasePointerCapture?.(e.pointerId); });
+  canvas.addEventListener("pointercancel", () => { dragging = false; });
+  canvas.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    zoom = Math.max(6.4, Math.min(12, zoom + e.deltaY * 0.003));
+    camera.position.z = zoom;
+    if (reducedMotion) render();
+  }, { passive: false });
+
+  function resize() {
+    const w = window.innerWidth, h = window.innerHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.position.z = w / h < 1.15 ? Math.max(zoom, 10.6) : zoom;
+    camera.updateProjectionMatrix();
+    if (reducedMotion) render();
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  // 把 3D 节点投影到屏幕坐标，驱动 HTML 标签
+  function updateLabels() {
+    const w = window.innerWidth, h = window.innerHeight;
+    nodeMeshes.forEach((mesh) => {
+      const key = ["h5", "douyin", "xhs", "mcp"][nodeMeshes.indexOf(mesh)];
+      const el = labelEls.get(key);
+      if (!el) return;
+      tmp.copy(mesh.position).applyMatrix4(world.matrixWorld).project(camera);
+      const x = (tmp.x * 0.5 + 0.5) * w;
+      const y = (-tmp.y * 0.5 + 0.5) * h;
+      el.style.transform = `translate(-50%, 0) translate(${x.toFixed(1)}px, ${(y + 22).toFixed(1)}px)`;
+    });
+  }
+
+  function render() {
+    renderer.render(scene, camera);
+    updateLabels();
+  }
+
+  let t = 0, raf = 0;
+  function frame() {
+    t += 0.004;
+    if (!dragging) targetRotY += 0.0022;
+    world.rotation.y += (targetRotY - world.rotation.y) * 0.07;
+    world.rotation.x += (targetRotX - world.rotation.x) * 0.07;
+    // 入口节点带上极轻的呼吸浮动
+    nodeMeshes.forEach((mesh, i) => {
+      mesh.position.y = 0.55 + Math.sin(t * 1.6 + i * 1.3) * 0.08;
+      mesh.rotation.y = t * 0.8 + i;
+      mesh.rotation.x = t * 0.5;
+    });
+    render();
+    raf = requestAnimationFrame(frame);
+  }
+
+  if (reducedMotion) {
+    world.rotation.set(0.18, 0.62, 0);
+    render();
+  } else {
+    frame();
+  }
+  window.addEventListener("beforeunload", () => cancelAnimationFrame(raf));
+</script>
+</body>
+</html>
