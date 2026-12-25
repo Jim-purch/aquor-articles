@@ -7,12 +7,13 @@
 - **开源许可**：[CC BY 4.0](LICENSE)（保留作者与原文链接即可自由分享与改编）
 - **发布与修订历史**：每篇文章均可通过 GitHub `History` 查看完整发布与修改记录；站点由本仓库同步构建上线。
 
-## 全部文章（共 17 篇）
+## 全部文章（共 18 篇）
 
 | 日期 | 标题（站内阅读） | 源文件与修订历史 | 标签 |
 | --- | --- | --- | --- |
 | 2026-12-25 | [星海方舟：写一个离线八小时也能继续往前走的放置游戏](https://www.aquor.space/blog/2026-12-25-star-ark-idle-game-design) | [原文](./posts/2026-12-25-star-ark-idle-game-design.md) · [历史](https://github.com/Jim-purch/aquor-articles/commits/main/posts/2026-12-25-star-ark-idle-game-design.md) | `#星海方舟` `#游戏机制` `#产品设计` `#放置游戏` |
 | 2026-12-25 | [夜谈无穷与 AI：当无限的想象遇上有限的宇宙](https://www.aquor.space/blog/2026-12-25-late-night-talk-infinity-and-ai) | [原文](./posts/2026-12-25-late-night-talk-infinity-and-ai.md) · [历史](https://github.com/Jim-purch/aquor-articles/commits/main/posts/2026-12-25-late-night-talk-infinity-and-ai.md) | `#夜谈` `#人工智能` `#思考` `#哲学` |
+| 2026-12-25 | [改用日期化版本：为什么我不再用语义化版本](https://www.aquor.space/blog/2026-12-25-calver-over-semver) | [原文](./posts/2026-12-25-calver-over-semver.md) · [历史](https://github.com/Jim-purch/aquor-articles/commits/main/posts/2026-12-25-calver-over-semver.md) | `#工程实践` `#版本管理` `#CalVer` `#开发工作流` |
 | 2026-12-25 | [六张小桌都摆好了：aquor.space 的六个在线小应用](https://www.aquor.space/blog/2026-12-25-aquor-apps-guide) | [原文](./posts/2026-12-25-aquor-apps-guide.md) · [历史](https://github.com/Jim-purch/aquor-articles/commits/main/posts/2026-12-25-aquor-apps-guide.md) | `#产品设计` `#人本主义` `#自我探索` `#关系对话` |
 | 2026-12-23 | [Tailwind v4 在 monorepo 里静默丢样式：@source 的路径基准](https://www.aquor.space/blog/2026-12-23-tailwind-v4-monorepo-missing-classes) | [原文](./posts/2026-12-23-tailwind-v4-monorepo-missing-classes.md) · [历史](https://github.com/Jim-purch/aquor-articles/commits/main/posts/2026-12-23-tailwind-v4-monorepo-missing-classes.md) | `#Tailwind` `#前端工程` `#monorepo` `#踩坑` |
 | 2026-12-23 | [灵魂镜子：让 AI 学会闭嘴的对话主持](https://www.aquor.space/blog/2026-12-23-soul-mirror-ai-host-design) | [原文](./posts/2026-12-23-soul-mirror-ai-host-design.md) · [历史](https://github.com/Jim-purch/aquor-articles/commits/main/posts/2026-12-23-soul-mirror-ai-host-design.md) | `#灵魂镜子` `#对话设计` `#E2EE` `#人本主义` |

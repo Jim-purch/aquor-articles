@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>语义化版本与日期化版本对照</title>
+<style>
+  :root {
+    --ground: #ece7dc;
+    --ground-2: #e2dbc9;
+    --surface: #f6f3eb;
+    --ink: #1e2420;
+    --ink-2: #38403b;
+    --faint: #545e57;
+    --line: #c7beab;
+    --line-soft: #dad2c1;
+    --water: #1a5c58;
+    --warm: #9e4424;
+    --moss: #345e3b;
+    --ochre: #7d5114;
+    --sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+    --mono: "SF Mono", "Geist Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--ground); color: var(--ink); font-family: var(--sans); }
+  body { display: grid; place-items: center; overflow: hidden; }
+  .stage {
+    width: 1280px;
+    height: 720px;
+    padding: 46px 56px 38px;
+    display: flex;
+    flex-direction: column;
+    background: var(--ground);
+  }
+  .eyebrow {
+    margin: 0;
+    font: 600 13px/1 var(--mono);
+    letter-spacing: .16em;
+    color: var(--water);
+  }
+  h1 {
+    margin: 12px 0 0;
+    font-size: 40px;
+    line-height: 1.18;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    color: var(--ink);
+  }
+  .lead {
+    margin: 10px 0 0;
+    color: var(--ink-2);
+    font-size: 17px;
+    line-height: 1.65;
+  }
+  .canvas {
+    margin-top: 22px;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+  }
+  svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .foot {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line-soft);
+    font: 500 12px/1 var(--mono);
+    letter-spacing: .08em;
+    color: var(--faint);
+  }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <p class="eyebrow">VERSIONING · SEMVER VS CALVER</p>
+  <h1>版本号回答时间点，而不是抽象语义级别</h1>
+  <p class="lead">AI 时代漏洞修补与版本更迭越来越快，旧版本很快过时；用 vYYYY.MM.DD 一眼判断新旧，清单文件去前导零保兼容。</p>
+
+  <div class="canvas">
+    <svg viewBox="0 0 1168 430" role="img" aria-label="语义化版本与日期化版本对比及两层映射结构图">
+      <defs>
+        <marker id="arrow-water" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M0 0 L10 5 L0 10 z" fill="#1a5c58" />
+        </marker>
+      </defs>
+
+      <!-- Left column: SemVer -->
+      <rect x="0" y="10" width="356" height="404" rx="6" fill="#e2dbc9" stroke="#c7beab" stroke-width="1.2" />
+      <rect x="0" y="10" width="5" height="404" rx="2" fill="#9e4424" />
+      <text x="26" y="48" font-family="SF Mono, Menlo, monospace" font-size="13" font-weight="600" letter-spacing="1.5" fill="#9e4424">01 · SEMVER（语义化版本）</text>
+      <text x="26" y="88" font-family="SF Mono, Menlo, monospace" font-size="30" font-weight="700" fill="#1e2420">0.1.0 / 1.0.0</text>
+      <text x="26" y="116" font-family="Noto Sans SC, PingFang SC, sans-serif" font-size="15" fill="#545e57">MAJOR . MINOR . PATCH</text>
+
+      <line x1="26" y1="142" x2="330" y2="142" stroke="#c7beab" stroke-width="1" />
+
+      <text x="26" y="176" font-family="Noto Sans SC, PingFang SC, sans-serif" font-size="16" font-weight="700" fill="#1e2420">原本的设计目标</text>
+      <text x="26" y="204" font-family="Noto Sans SC, PingFang SC, sans-serif" font-size="15" fill="#38403b">给包管理器与下游依赖库表达</text>
+      <text x="26" y="228" font-family="Noto Sans SC, PingFang SC, sans-serif" font-size="15" fill="#38403b">API 兼容性范围（如 ^1.2.0）</text>
+
+      <text x="26" y="274" font-family="Noto Sans SC, PingFang SC, sans-serif" font-size="16" font-weight="700" fill="#9e4424">在个人应用里的痛点</text>
+      <text x="26" y="302" font-family="Noto Sans SC, PingFang SC, sans-serif" font-size="15" fill="#38403b">• 破坏性变更的边界经常模糊</text>
+      <text x="26" y="330" font-family="Noto Sans SC, PingFang SC, sans-serif" font-size="15" fill="#38403b">• 长期停在 0.1.0 或 1.0.0 不动</text>
+      <text x="26" y="358" font-family="Noto Sans SC, PingFang SC, sans-serif" font-size="15" fill="#38403b">• 看不出构建于昨天还是半年前</text>
+
+      <rect x="24" y="372" width="308" height="28" rx="4" fill="#ece7dc" />
+      <text x="178" y="391" text-anchor="middle" font-family="Noto Sans SC, PingFang SC, sans-serif" font-size="12.5" fill="#545e57">保留场景：公开发布的 npm / crate / PyPI 依赖库</text>
+
+      <!-- Arrow between left and right -->
+      <path d="M 374 212 L 428 212" stroke="#1a5c58" stroke-width="2" marker-end="url(#arrow-water)" />
+      <text x="401" y="196" text-anchor="middle" font-family="Noto Sans SC, PingFang SC, sans-serif" font-size="13" font-weight="600" fill="#1a5c58">切换</text>
+
+      <!-- Right area: CalVer two-layer convention -->
+      <rect x="444" y="10" width="724" height="404" rx="6" fill="#f6f3eb" stroke="#1a5c58" stroke-width="1.5" />
+      <rect x="444" y="10" width="5" height="404" rx="2" fill="#1a5c58" />
+      <text x="472" y="48" font-family="SF Mono, Menlo, monospace" font-size="13" font-weight="600" letter-spacing="1.5" fill="#1a5c58">02 · CALVER（日期化版本 · 两层映射）</text>
+
+      <!-- Layer A: Human-facing -->
+      <rect x="472" y="68" width="668" height="148" rx="5" fill="#ece7dc" stroke="#c7beab" stroke-width="1" />
+      <text x="494" y="100" font-family="Noto Sans SC, PingFang SC, sans-serif" font-size="15" font-weight="700" fill="#1a5c58">对外层：Git Tag / Release / 更新日志 / UI 展示</text>
+      <text x="494" y="142" font-family="SF Mono, Menlo, monospace" font-size="28" font-weight="700" fill="#1e2420">v2026.12.25</text>
+      <text x="720" y="142" font-family="SF Mono, Menlo, monospace" font-size="22" font-weight="600" fill="#545e57">同日修订 → v2026.12.25.1</text>
+      <text x="494" y="176" font-family="Noto Sans SC, PingFang SC, sans-serif" font-size="15" fill="#38403b">固定 vYYYY.MM.DD（月日两位补零，如 v2027.01.05）· 北京时间当日 · 字典序即时间序</text>
+      <text x="494" y="200" font-family="Noto Sans SC, PingFang SC, sans-serif" font-size="14" fill="#545e57">高频修补与快速迭代下，一眼看清是否过时、应不应该立刻更新</text>
+
+      <!-- Connector down -->
+      <path d="M 806 216 L 806 244" stroke="#1a5c58" stroke-width="1.8" marker-end="url(#arrow-water)" />
+      <text x="822" y="236" font-family="Noto Sans SC, PingFang SC, sans-serif" font-size="13" fill="#545e57">遇到强制 SemVer 2.0.0 解析器时做最小映射</text>
+
+      <!-- Layer B: Tooling manifests -->
+      <rect x="472" y="250" width="326" height="142" rx="5" fill="#ece7dc" stroke="#c7beab" stroke-width="1" />
+      <text x="492" y="280" font-family="Noto Sans SC, PingFang SC, sans-serif" font-size="14" font-weight="700" fill="#1e2420">清单文件（package.json / Cargo.toml）</text>
+      <text x="492" y="316" font-family="SF Mono, Menlo, monospace" font-size="22" font-weight="700" fill="#1a5c58">2027.1.5</text>
+      <text x="628" y="316" font-family="SF Mono, Menlo, monospace" font-size="16" font-weight="600" fill="#545e57">2026.12.25-1</text>
+      <text x="492" y="348" font-family="Noto Sans SC, PingFang SC, sans-serif" font-size="14" fill="#38403b">去掉前导零，满足 3 段数字校验</text>
+      <text x="492" y="372" font-family="Noto Sans SC, PingFang SC, sans-serif" font-size="13" fill="#545e57">注意：连字符后缀在 SemVer 排序中视作预发布</text>
+
+      <rect x="814" y="250" width="326" height="142" rx="5" fill="#ece7dc" stroke="#c7beab" stroke-width="1" />
+      <text x="834" y="280" font-family="Noto Sans SC, PingFang SC, sans-serif" font-size="14" font-weight="700" fill="#1e2420">商店整数码（versionCode / Build）</text>
+      <text x="834" y="316" font-family="SF Mono, Menlo, monospace" font-size="22" font-weight="700" fill="#1a5c58">202612250</text>
+      <text x="984" y="316" font-family="SF Mono, Menlo, monospace" font-size="16" font-weight="600" fill="#545e57">→ 202612251</text>
+      <text x="834" y="348" font-family="Noto Sans SC, PingFang SC, sans-serif" font-size="14" fill="#38403b">YYYYMMDD + 同日修订位（0–9）</text>
+      <text x="834" y="372" font-family="Noto Sans SC, PingFang SC, sans-serif" font-size="13" fill="#545e57">满足 Android / iOS 单调递增整数约束</text>
+    </svg>
+  </div>
+
+  <div class="foot">
+    <span>镜影探索 · aquor.space</span>
+    <span>Jim-purch · 2026-12-25</span>
+  </div>
+</div>
+</body>
+</html>
