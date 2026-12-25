@@ -38,7 +38,7 @@ tags: [镜影照见, 后端, 隐私, 多端, FastAPI]
 
 ## 四个入口，同一套规则
 
-- **Web H5**：静态前端 + 同一套 REST / WebSocket，部署在 `psyche.aquor.space`（备案后计划迁到 `mirror.aquor.space`）；
+- **Web H5**：静态前端 + 同一套 REST / WebSocket，已正式上线 [mirror.aquor.space](https://mirror.aquor.space)（海外镜像保留在 `psyche.aquor.space`）；
 - **抖音小程序**：Taro 构建，只改认证入口——`tt.login` 换 openid，其余会话、计步、加密逻辑与 H5 完全一致。小程序码在发布前接口不可用，前端做了「拿不到就不显示二维码」的降级；
 - **小红书离线小工具**：一份纯静态 H5 打包成 ZIP，不依赖后端与登录，断网也能抽卡、答题；
 - **MCP**：把同一套 `game.py` 暴露成 Streamable HTTP 工具：`login`、`get_meta`、`create_room`、`join_room`、`draw_card`、`submit_text`、`submit_answer`、`yellow_card`、`skip_card`、`choose_ritual`、`get_game_detail` 等二十多个。AI 助手可以当主持人念题、同步状态，但提交答案的始终是真人。
